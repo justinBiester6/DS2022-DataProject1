@@ -33,6 +33,7 @@ Each run prints metrics: records read, rejected (with reasons), written, and ela
 
 ```
 ├── Dockerfile
+├── .github/workflows/publish.yml  # publishes the image to ghcr.io on version tags
 ├── pyproject.toml, uv.lock, .python-version   # dependencies (pytest only; pipeline uses the standard library)
 ├── etl/pipeline.py            # extract(), transform(), summarize(), load(), run_pipeline()
 ├── data/                      # sample input: saved SWAPI JSON
@@ -85,6 +86,23 @@ To run on your own SWAPI JSON files instead of the built-in sample, mount them o
 ```bash
 docker run --rm -v "$(pwd)/data:/app/data:ro" -v "$(pwd)/output:/app/output" swapi-etl
 ```
+
+## Run without building (GitHub Container Registry)
+
+A prebuilt image is published to GitHub Container Registry:
+
+```bash
+mkdir -p output
+docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/justinbiester6/swapi-etl:1.0.0
+docker run --rm ghcr.io/justinbiester6/swapi-etl:1.0.0 pytest -v
+```
+
+The image includes the sample data, so you don't need to clone the repository. Package page:
+<https://github.com/justinBiester6/DS2022-DataProject1/pkgs/container/swapi-etl>.
+
+`.github/workflows/publish.yml` publishes a new version whenever a tag such as `v1.0.0` is pushed.
+It builds the image, runs the tests, runs the pipeline and checks the output against `expected_output/`,
+then pushes `ghcr.io/justinbiester6/swapi-etl:<version>` and `:latest`.
 
 ## Run the tests
 

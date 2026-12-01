@@ -1,0 +1,53 @@
+# Build, test and publish the Docker image to GitHub Container Registry (ghcr.io).
+# Runs when a version tag such as v1.0.0 is pushed, or manually from the Actions tab.
+name: Publish image
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/swapi-etl
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: |
+          IMAGE_LC=$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')
+          echo "IMAGE_LC=$IMAGE_LC" >> "$GITHUB_ENV"
+          docker build -t swapi-etl .
+
+      - name: Run tests inside the container
+        run: docker run --rm swapi-etl pytest -v
+
+      - name: Run pipeline on the sample data
+        run: |
+          mkdir -p output
+          docker run --rm -v "$PWD/output:/app/output" swapi-etl
+          diff output/characters.csv expected_output/characters.csv
+          diff output/species_summary.csv expected_output/species_summary.csv
+
+      - name: Log in to ghcr.io
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Tag and push
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="sha-${GITHUB_SHA::7}"
+          fi
+          for TAG in "$VERSION" latest; do
+            docker tag swapi-etl "$IMAGE_LC:$TAG"
+            docker push "$IMAGE_LC:$TAG"
+          done
+          echo "Published $IMAGE_LC:$VERSION" >> "$GITHUB_STEP_SUMMARY"

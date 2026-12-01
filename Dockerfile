@@ -1,6 +1,11 @@
 # SWAPI ETL pipeline: one container runs extract, transform and load.
 FROM python:3.13-slim
 
+# Links the published ghcr.io package to this repository.
+LABEL org.opencontainers.image.source="https://github.com/justinBiester6/DS2022-DataProject1" \
+      org.opencontainers.image.description="SWAPI character ETL pipeline" \
+      org.opencontainers.image.licenses="MIT"
+
 # uv installs the exact dependency versions pinned in uv.lock.
 COPY --from=ghcr.io/astral-sh/uv:0.12.15 /uv /bin/uv
 
