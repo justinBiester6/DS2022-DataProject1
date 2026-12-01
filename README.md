@@ -127,9 +127,11 @@ A prebuilt image is published to GitHub Container Registry:
 
 ```bash
 mkdir -p output
-docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/justinbiester6/swapi-etl:1.0.0
-docker run --rm ghcr.io/justinbiester6/swapi-etl:1.0.0 pytest -v
+docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/justinbiester6/swapi-etl:1.1.0
+docker run --rm ghcr.io/justinbiester6/swapi-etl:1.1.0 pytest -v
 ```
+
+To also load into MongoDB, add `--env-file .env` as in the section above.
 
 The image includes the sample data, so you don't need to clone the repository. Package page:
 <https://github.com/justinBiester6/DS2022-DataProject1/pkgs/container/swapi-etl>.
