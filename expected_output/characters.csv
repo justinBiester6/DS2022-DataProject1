@@ -1,0 +1,83 @@
+name,gender,birth_year,height_cm,mass_kg,bmi,homeworld,homeworld_climate,homeworld_population,species,species_classification,species_avg_height_cm,height_vs_species_avg_cm,film_count,first_film,starship_count,vehicle_count
+Luke Skywalker,male,19BBY,172.0,77.0,26.0,Tatooine,arid,200000.0,Human,mammal,180.0,-8.0,4,A New Hope,2,2
+C-3PO,,112BBY,167.0,75.0,26.9,Tatooine,arid,200000.0,Droid,artificial,,,6,A New Hope,0,0
+R2-D2,,33BBY,96.0,32.0,34.7,Naboo,temperate,4500000000.0,Droid,artificial,,,6,A New Hope,0,0
+Darth Vader,male,41.9BBY,202.0,136.0,33.3,Tatooine,arid,200000.0,Human,mammal,180.0,22.0,4,A New Hope,1,0
+Leia Organa,female,19BBY,150.0,49.0,21.8,Alderaan,temperate,2000000000.0,Human,mammal,180.0,-30.0,4,A New Hope,0,1
+Owen Lars,male,52BBY,178.0,120.0,37.9,Tatooine,arid,200000.0,Human,mammal,180.0,-2.0,3,A New Hope,0,0
+Beru Whitesun lars,female,47BBY,165.0,75.0,27.5,Tatooine,arid,200000.0,Human,mammal,180.0,-15.0,3,A New Hope,0,0
+R5-D4,,,97.0,32.0,34.0,Tatooine,arid,200000.0,Droid,artificial,,,1,A New Hope,0,0
+Biggs Darklighter,male,24BBY,183.0,84.0,25.1,Tatooine,arid,200000.0,Human,mammal,180.0,3.0,1,A New Hope,1,0
+Obi-Wan Kenobi,male,57BBY,182.0,77.0,23.2,Stewjon,temperate,,Human,mammal,180.0,2.0,6,A New Hope,5,1
+Anakin Skywalker,male,41.9BBY,188.0,84.0,23.8,Tatooine,arid,200000.0,Human,mammal,180.0,8.0,3,The Phantom Menace,3,2
+Wilhuff Tarkin,male,64BBY,180.0,,,Eriadu,polluted,22000000000.0,Human,mammal,180.0,0.0,2,A New Hope,0,0
+Chewbacca,male,200BBY,228.0,112.0,21.5,Kashyyyk,tropical,45000000.0,Wookie,mammal,210.0,18.0,4,A New Hope,2,1
+Han Solo,male,29BBY,180.0,80.0,24.7,Corellia,temperate,3000000000.0,Human,mammal,180.0,0.0,3,A New Hope,2,0
+Greedo,male,44BBY,173.0,74.0,24.7,Rodia,hot,1300000000.0,Rodian,sentient,170.0,3.0,1,A New Hope,0,0
+Jabba Desilijic Tiure,hermaphrodite,600BBY,175.0,1358.0,443.4,Nal Hutta,temperate,7000000000.0,Hutt,gastropod,300.0,-125.0,3,A New Hope,0,0
+Wedge Antilles,male,21BBY,170.0,77.0,26.6,Corellia,temperate,3000000000.0,Human,mammal,180.0,-10.0,3,A New Hope,1,1
+Jek Tono Porkins,male,,180.0,110.0,34.0,Bestine IV,temperate,62000000.0,Human,mammal,180.0,0.0,1,A New Hope,1,0
+Yoda,male,896BBY,66.0,17.0,39.0,,,,Yoda's species,mammal,66.0,0.0,5,The Empire Strikes Back,0,0
+Palpatine,male,82BBY,170.0,75.0,26.0,Naboo,temperate,4500000000.0,Human,mammal,180.0,-10.0,5,The Empire Strikes Back,0,0
+Boba Fett,male,31.5BBY,183.0,78.2,23.4,Kamino,temperate,1000000000.0,Human,mammal,180.0,3.0,3,The Empire Strikes Back,1,0
+IG-88,,15BBY,200.0,140.0,35.0,,,,Droid,artificial,,,1,The Empire Strikes Back,0,0
+Bossk,male,53BBY,190.0,113.0,31.3,Trandosha,arid,42000000.0,Trandoshan,reptile,200.0,-10.0,1,The Empire Strikes Back,0,0
+Lando Calrissian,male,31BBY,177.0,79.0,25.2,Socorro,arid,300000000.0,Human,mammal,180.0,-3.0,2,The Empire Strikes Back,1,0
+Lobot,male,37BBY,175.0,79.0,25.8,Bespin,temperate,6000000.0,Human,mammal,180.0,-5.0,1,The Empire Strikes Back,0,0
+Ackbar,male,41BBY,180.0,83.0,25.6,Mon Cala,temperate,27000000000.0,Mon Calamari,amphibian,160.0,20.0,1,Return of the Jedi,0,0
+Mon Mothma,female,48BBY,150.0,,,Chandrila,temperate,1200000000.0,Human,mammal,180.0,-30.0,1,Return of the Jedi,0,0
+Arvel Crynyd,male,,,,,,,,Human,mammal,180.0,,1,Return of the Jedi,1,0
+Wicket Systri Warrick,male,8BBY,88.0,20.0,25.8,Endor,temperate,30000000.0,Ewok,mammal,100.0,-12.0,1,Return of the Jedi,0,0
+Nien Nunb,male,,160.0,68.0,26.6,Sullust,superheated,18500000000.0,Sullustan,mammal,180.0,-20.0,1,Return of the Jedi,1,0
+Qui-Gon Jinn,male,92BBY,193.0,89.0,23.9,,,,Human,mammal,180.0,13.0,1,The Phantom Menace,0,1
+Nute Gunray,male,,191.0,90.0,24.7,Cato Neimoidia,"temperate, moist",10000000.0,Neimodian,,180.0,11.0,3,The Phantom Menace,0,0
+Finis Valorum,male,91BBY,170.0,,,Coruscant,temperate,1000000000000.0,Human,mammal,180.0,-10.0,1,The Phantom Menace,0,0
+Padmé Amidala,female,46BBY,185.0,45.0,13.1,Naboo,temperate,4500000000.0,Human,mammal,180.0,5.0,3,The Phantom Menace,3,0
+Jar Jar Binks,male,52BBY,196.0,66.0,17.2,Naboo,temperate,4500000000.0,Gungan,amphibian,190.0,6.0,2,The Phantom Menace,0,0
+Roos Tarpals,male,,224.0,82.0,16.3,Naboo,temperate,4500000000.0,Gungan,amphibian,190.0,34.0,1,The Phantom Menace,0,0
+Rugor Nass,male,,206.0,,,Naboo,temperate,4500000000.0,Gungan,amphibian,190.0,16.0,1,The Phantom Menace,0,0
+Ric Olié,male,,183.0,,,Naboo,temperate,4500000000.0,Human,mammal,180.0,3.0,1,The Phantom Menace,1,0
+Watto,male,,137.0,,,Toydaria,temperate,11000000.0,Toydarian,mammal,120.0,17.0,2,The Phantom Menace,0,0
+Sebulba,male,,112.0,40.0,31.9,Malastare,"arid, temperate, tropical",2000000000.0,Dug,mammal,100.0,12.0,1,The Phantom Menace,0,0
+Quarsh Panaka,male,62BBY,183.0,,,Naboo,temperate,4500000000.0,Human,mammal,180.0,3.0,1,The Phantom Menace,0,0
+Shmi Skywalker,female,72BBY,163.0,,,Tatooine,arid,200000.0,Human,mammal,180.0,-17.0,2,The Phantom Menace,0,0
+Darth Maul,male,54BBY,175.0,80.0,26.1,Dathomir,temperate,5200.0,Zabrak,mammal,180.0,-5.0,1,The Phantom Menace,1,1
+Bib Fortuna,male,,180.0,,,Ryloth,"temperate, arid, subartic",1500000000.0,Twi'lek,mammals,200.0,-20.0,1,Return of the Jedi,0,0
+Ayla Secura,female,48BBY,178.0,55.0,17.4,Ryloth,"temperate, arid, subartic",1500000000.0,Twi'lek,mammals,200.0,-22.0,3,The Phantom Menace,0,0
+Ratts Tyerel,male,,79.0,15.0,24.0,Aleen Minor,,,Aleena,reptile,80.0,-1.0,1,The Phantom Menace,0,0
+Dud Bolt,male,,94.0,45.0,50.9,Vulpter,"temperate, artic",421000000.0,Vulptereen,,100.0,-6.0,1,The Phantom Menace,0,0
+Gasgano,male,,122.0,,,Troiken,,,Xexto,,125.0,-3.0,1,The Phantom Menace,0,0
+Ben Quadinaros,male,,163.0,65.0,24.5,Tund,,0.0,Toong,,200.0,-37.0,1,The Phantom Menace,0,0
+Mace Windu,male,72BBY,188.0,84.0,23.8,Haruun Kal,temperate,705300.0,Human,mammal,180.0,8.0,3,The Phantom Menace,0,0
+Ki-Adi-Mundi,male,92BBY,198.0,82.0,20.9,Cerea,temperate,450000000.0,Cerean,mammal,200.0,-2.0,3,The Phantom Menace,0,0
+Kit Fisto,male,,196.0,87.0,22.6,Glee Anselm,"tropical, temperate",500000000.0,Nautolan,amphibian,180.0,16.0,3,The Phantom Menace,0,0
+Eeth Koth,male,,171.0,,,Iridonia,,,Zabrak,mammal,180.0,-9.0,2,The Phantom Menace,0,0
+Adi Gallia,female,,184.0,50.0,14.8,Coruscant,temperate,1000000000000.0,Tholothian,mammal,,,2,The Phantom Menace,0,0
+Saesee Tiin,male,,188.0,,,Iktotch,"arid, rocky, windy",,Iktotchi,,180.0,8.0,2,The Phantom Menace,0,0
+Yarael Poof,male,,264.0,,,Quermia,,,Quermian,mammal,240.0,24.0,1,The Phantom Menace,0,0
+Plo Koon,male,22BBY,188.0,80.0,22.6,Dorin,temperate,,Kel Dor,,180.0,8.0,3,The Phantom Menace,1,0
+Mas Amedda,male,,196.0,,,Champala,temperate,3500000000.0,Chagrian,amphibian,190.0,6.0,2,The Phantom Menace,0,0
+Gregar Typho,male,,185.0,85.0,24.8,Naboo,temperate,4500000000.0,Human,mammal,180.0,5.0,1,Attack of the Clones,1,0
+Cordé,female,,157.0,,,Naboo,temperate,4500000000.0,Human,mammal,180.0,-23.0,1,Attack of the Clones,0,0
+Cliegg Lars,male,82BBY,183.0,,,Tatooine,arid,200000.0,Human,mammal,180.0,3.0,1,Attack of the Clones,0,0
+Poggle the Lesser,male,,183.0,80.0,23.9,Geonosis,"temperate, arid",100000000000.0,Geonosian,insectoid,178.0,5.0,2,Attack of the Clones,0,0
+Luminara Unduli,female,58BBY,170.0,56.2,19.4,Mirial,,,Mirialan,mammal,180.0,-10.0,2,Attack of the Clones,0,0
+Barriss Offee,female,40BBY,166.0,50.0,18.1,Mirial,,,Mirialan,mammal,180.0,-14.0,1,Attack of the Clones,0,0
+Dormé,female,,165.0,,,Naboo,temperate,4500000000.0,Human,mammal,180.0,-15.0,1,Attack of the Clones,0,0
+Dooku,male,102BBY,193.0,80.0,21.5,Serenno,,,Human,mammal,180.0,13.0,2,Attack of the Clones,0,1
+Bail Prestor Organa,male,67BBY,191.0,,,Alderaan,temperate,2000000000.0,Human,mammal,180.0,11.0,2,Attack of the Clones,0,0
+Jango Fett,male,66BBY,183.0,79.0,23.6,Concord Dawn,,,Human,mammal,180.0,3.0,1,Attack of the Clones,0,0
+Zam Wesell,female,,168.0,55.0,19.5,Zolan,,,Clawdite,reptilian,180.0,-12.0,1,Attack of the Clones,0,1
+Dexter Jettster,male,,198.0,102.0,26.0,Ojom,frigid,500000000.0,Besalisk,amphibian,178.0,20.0,1,Attack of the Clones,0,0
+Lama Su,male,,229.0,88.0,16.8,Kamino,temperate,1000000000.0,Kaminoan,amphibian,220.0,9.0,1,Attack of the Clones,0,0
+Taun We,female,,213.0,,,Kamino,temperate,1000000000.0,Kaminoan,amphibian,220.0,-7.0,1,Attack of the Clones,0,0
+Jocasta Nu,female,,167.0,,,Coruscant,temperate,1000000000000.0,Human,mammal,180.0,-13.0,1,Attack of the Clones,0,0
+R4-P17,female,,96.0,,,,,,Droid,artificial,,,2,Attack of the Clones,0,0
+Wat Tambor,male,,193.0,48.0,12.9,Skako,temperate,500000000000.0,Skakoan,mammal,,,1,Attack of the Clones,0,0
+San Hill,male,,191.0,,,Muunilinst,temperate,5000000000.0,Muun,mammal,190.0,1.0,1,Attack of the Clones,0,0
+Shaak Ti,female,,178.0,57.0,18.0,Shili,temperate,,Togruta,mammal,180.0,-2.0,2,Attack of the Clones,0,0
+Grievous,male,,216.0,159.0,34.1,Kalee,"arid, temperate, tropical",4000000000.0,Kaleesh,reptile,170.0,46.0,1,Revenge of the Sith,1,1
+Tarfful,male,,234.0,136.0,24.8,Kashyyyk,tropical,45000000.0,Wookie,mammal,210.0,24.0,1,Revenge of the Sith,0,0
+Raymus Antilles,male,,188.0,79.0,22.4,Alderaan,temperate,2000000000.0,Human,mammal,180.0,8.0,2,A New Hope,0,0
+Sly Moore,female,,178.0,48.0,15.1,Umbara,,,Human,mammal,180.0,-2.0,2,Attack of the Clones,0,0
+Tion Medon,male,,206.0,80.0,18.9,Utapau,"temperate, arid, windy",95000000.0,Pau'an,mammal,190.0,16.0,1,Revenge of the Sith,0,0

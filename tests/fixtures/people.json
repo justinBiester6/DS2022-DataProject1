@@ -1,0 +1,20 @@
+{
+  "count": 5,
+  "results": [
+    {"name": "Luke Skywalker", "height": "172", "mass": "77", "gender": "male", "birth_year": "19BBY",
+     "homeworld": "https://swapi.dev/api/planets/1/", "species": [], "films": ["https://swapi.dev/api/films/2/", "https://swapi.dev/api/films/1/"],
+     "starships": ["https://swapi.dev/api/starships/12/"], "vehicles": [], "url": "https://swapi.dev/api/people/1/"},
+    {"name": "Jabba Desilijic Tiure", "height": "175", "mass": "1,358", "gender": "hermaphrodite", "birth_year": "600BBY",
+     "homeworld": "https://swapi.dev/api/planets/2/", "species": ["https://swapi.dev/api/species/2/"], "films": ["https://swapi.dev/api/films/1/"],
+     "starships": [], "vehicles": [], "url": "https://swapi.dev/api/people/16/"},
+    {"name": "Yoda", "height": "66", "mass": "unknown", "gender": "male", "birth_year": "896BBY",
+     "homeworld": "https://swapi.dev/api/planets/3/", "species": ["https://swapi.dev/api/species/3/"], "films": ["https://swapi.dev/api/films/2/"],
+     "starships": [], "vehicles": [], "url": "https://swapi.dev/api/people/20/"},
+    {"name": "Bad Height", "height": "tall", "mass": "80", "gender": "male", "birth_year": "unknown",
+     "homeworld": "https://swapi.dev/api/planets/1/", "species": [], "films": [],
+     "starships": [], "vehicles": [], "url": "https://swapi.dev/api/people/900/"},
+    {"name": "", "height": "180", "mass": "80", "gender": "female", "birth_year": "unknown",
+     "homeworld": "https://swapi.dev/api/planets/1/", "species": [], "films": [],
+     "starships": [], "vehicles": [], "url": "https://swapi.dev/api/people/901/"}
+  ]
+}

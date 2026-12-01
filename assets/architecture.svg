@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" width="1100" height="420" font-family="Helvetica, Arial, sans-serif">
+  <title>SWAPI ETL pipeline architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="420" fill="#ffffff"/>
+
+  <!-- Offline step: fetch script -->
+  <rect x="20" y="20" width="200" height="74" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="120" y="45" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">swapi.dev API</text>
+  <text x="120" y="65" text-anchor="middle" font-size="12" fill="#475569">scripts/fetch_swapi.py</text>
+  <text x="120" y="82" text-anchor="middle" font-size="11" fill="#64748b">(run once, outside Docker)</text>
+  <line x1="120" y1="94" x2="120" y2="150" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="128" y="126" font-size="11" fill="#64748b">saved JSON</text>
+
+  <!-- Host input -->
+  <rect x="20" y="155" width="200" height="120" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="120" y="180" text-anchor="middle" font-size="14" font-weight="bold" fill="#0c4a6e">Sample input</text>
+  <text x="120" y="202" text-anchor="middle" font-size="12" fill="#0c4a6e">data/people.json (82)</text>
+  <text x="120" y="219" text-anchor="middle" font-size="12" fill="#0c4a6e">data/planets.json (60)</text>
+  <text x="120" y="236" text-anchor="middle" font-size="12" fill="#0c4a6e">data/species.json (37)</text>
+  <text x="120" y="253" text-anchor="middle" font-size="12" fill="#0c4a6e">data/films.json (6)</text>
+  <text x="120" y="300" text-anchor="middle" font-size="11" fill="#475569">Copied into the image at build</text>
+
+  <!-- Container boundary -->
+  <rect x="255" y="120" width="590" height="230" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="550" y="145" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Docker container  (swapi-etl · python:3.13-slim)</text>
+  <text x="550" y="335" text-anchor="middle" font-size="11" fill="#475569">etl/pipeline.py · run_pipeline() · prints records read / rejected / written and elapsed time</text>
+
+  <!-- Extract -->
+  <rect x="275" y="170" width="150" height="130" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="350" y="195" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Extract</text>
+  <text x="350" y="218" text-anchor="middle" font-size="12" fill="#334155">extract()</text>
+  <text x="350" y="240" text-anchor="middle" font-size="11" fill="#475569">read 4 JSON files</text>
+  <text x="350" y="256" text-anchor="middle" font-size="11" fill="#475569">into lists of records</text>
+
+  <!-- Transform -->
+  <rect x="460" y="170" width="190" height="130" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="555" y="195" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Transform</text>
+  <text x="555" y="214" text-anchor="middle" font-size="12" fill="#334155">transform() · summarize()</text>
+  <text x="555" y="234" text-anchor="middle" font-size="11" fill="#475569">validate → reject bad rows</text>
+  <text x="555" y="250" text-anchor="middle" font-size="11" fill="#475569">parse numbers; unknown → blank</text>
+  <text x="555" y="266" text-anchor="middle" font-size="11" fill="#475569">join planets · species · films</text>
+  <text x="555" y="282" text-anchor="middle" font-size="11" fill="#475569">BMI, group by species</text>
+
+  <!-- Load -->
+  <rect x="685" y="170" width="140" height="130" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="755" y="195" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Load</text>
+  <text x="755" y="218" text-anchor="middle" font-size="12" fill="#334155">load()</text>
+  <text x="755" y="240" text-anchor="middle" font-size="11" fill="#475569">write 2 CSV files</text>
+  <text x="755" y="256" text-anchor="middle" font-size="11" fill="#475569">to /app/output</text>
+
+  <!-- Host output -->
+  <rect x="880" y="170" width="200" height="130" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="980" y="195" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">Saved output</text>
+  <text x="980" y="218" text-anchor="middle" font-size="12" fill="#14532d">output/characters.csv</text>
+  <text x="980" y="235" text-anchor="middle" font-size="12" fill="#14532d">(82 rows)</text>
+  <text x="980" y="257" text-anchor="middle" font-size="12" fill="#14532d">output/species_summary.csv</text>
+  <text x="980" y="274" text-anchor="middle" font-size="12" fill="#14532d">(37 rows)</text>
+  <text x="980" y="322" text-anchor="middle" font-size="11" fill="#475569">Host folder mounted with</text>
+  <text x="980" y="338" text-anchor="middle" font-size="11" fill="#475569">-v "$(pwd)/output:/app/output"</text>
+  <text x="980" y="354" text-anchor="middle" font-size="11" fill="#475569">— persists after the container exits</text>
+
+  <!-- Arrows -->
+  <line x1="220" y1="235" x2="273" y2="235" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="246" y="226" text-anchor="middle" font-size="11" fill="#334155">JSON</text>
+  <line x1="425" y1="235" x2="458" y2="235" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="442" y="226" text-anchor="middle" font-size="11" fill="#334155">dicts</text>
+  <line x1="650" y1="235" x2="683" y2="235" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="667" y="226" text-anchor="middle" font-size="11" fill="#334155">rows</text>
+  <line x1="825" y1="235" x2="878" y2="235" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="852" y="226" text-anchor="middle" font-size="11" fill="#334155">CSV</text>
+
+  <!-- Tests -->
+  <rect x="275" y="370" width="550" height="36" rx="8" fill="#fef9c3" stroke="#a16207"/>
+  <text x="550" y="393" text-anchor="middle" font-size="12" fill="#713f12">Tests (same image): pytest on fixtures + data/, checked against expected_output/</text>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "count": 2,
+  "results": [
+    {"title": "A New Hope", "release_date": "1977-05-25", "url": "https://swapi.dev/api/films/1/"},
+    {"title": "The Empire Strikes Back", "release_date": "1980-05-17", "url": "https://swapi.dev/api/films/2/"}
+  ]
+}

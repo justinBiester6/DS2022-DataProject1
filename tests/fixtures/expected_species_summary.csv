@@ -1,0 +1,4 @@
+species,character_count,avg_height_cm,avg_mass_kg,avg_bmi,avg_film_count,pilot_count
+Human,1,172.0,77.0,26.0,2.0,1
+Hutt,1,175.0,1358.0,443.4,1.0,0
+Yoda's species,1,66.0,,,1.0,0

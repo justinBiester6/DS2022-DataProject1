@@ -1,0 +1,8 @@
+{
+  "count": 3,
+  "results": [
+    {"name": "Human", "classification": "mammal", "average_height": "180", "url": "https://swapi.dev/api/species/1/"},
+    {"name": "Hutt", "classification": "gastropod", "average_height": "300", "url": "https://swapi.dev/api/species/2/"},
+    {"name": "Yoda's species", "classification": "mammal", "average_height": "66", "url": "https://swapi.dev/api/species/3/"}
+  ]
+}

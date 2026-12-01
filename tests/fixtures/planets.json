@@ -1,0 +1,8 @@
+{
+  "count": 3,
+  "results": [
+    {"name": "Tatooine", "climate": "arid", "population": "200000", "url": "https://swapi.dev/api/planets/1/"},
+    {"name": "Nal Hutta", "climate": "temperate", "population": "7000000000", "url": "https://swapi.dev/api/planets/2/"},
+    {"name": "unknown", "climate": "unknown", "population": "unknown", "url": "https://swapi.dev/api/planets/3/"}
+  ]
+}

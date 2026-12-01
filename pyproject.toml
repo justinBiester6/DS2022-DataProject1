@@ -1,0 +1,14 @@
+[project]
+name = "swapi-etl"
+version = "1.0.0"
+description = "Containerized ETL pipeline that joins and summarizes Star Wars character data from SWAPI."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,4 @@
+name,gender,birth_year,height_cm,mass_kg,bmi,homeworld,homeworld_climate,homeworld_population,species,species_classification,species_avg_height_cm,height_vs_species_avg_cm,film_count,first_film,starship_count,vehicle_count
+Luke Skywalker,male,19BBY,172.0,77.0,26.0,Tatooine,arid,200000.0,Human,mammal,180.0,-8.0,2,A New Hope,1,0
+Jabba Desilijic Tiure,hermaphrodite,600BBY,175.0,1358.0,443.4,Nal Hutta,temperate,7000000000.0,Hutt,gastropod,300.0,-125.0,1,A New Hope,0,0
+Yoda,male,896BBY,66.0,,,,,,Yoda's species,mammal,66.0,0.0,1,The Empire Strikes Back,0,0
