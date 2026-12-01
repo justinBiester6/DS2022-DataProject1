@@ -4,7 +4,9 @@ version = "1.0.0"
 description = "Containerized ETL pipeline that joins and summarizes Star Wars character data from SWAPI."
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "pymongo>=4.20.2",
+]
 
 [dependency-groups]
 dev = ["pytest>=8"]

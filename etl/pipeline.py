@@ -4,13 +4,20 @@ Extract:   read the saved SWAPI JSON files in data/ (see scripts/fetch_swapi.py)
 Transform: validate and clean each person, join them to their homeworld,
            species and films, then summarize the joined rows by species.
 Load:      write output/characters.csv (one row per character) and
-           output/species_summary.csv (one row per species).
+           output/species_summary.csv (one row per species). If MONGODB_URI is
+           set, also replace the `characters` and `species_summary` collections
+           in MongoDB with the same rows.
+
+Environment variables (all optional; see .env.example):
+  MONGODB_URI  MongoDB connection string. If unset, the database load is skipped.
+  MONGODB_DB   Database name (default: swapi_etl).
 
 Run with: python -m etl.pipeline [--data-dir data] [--output-dir output]
 """
 import argparse
 import csv
 import json
+import os
 import time
 from pathlib import Path
 
@@ -25,6 +32,8 @@ UNKNOWN_SPECIES = "Unknown"
 
 # Text values SWAPI uses for "no data". These become blank cells, not rejections.
 MISSING_TEXT = {"unknown", "n/a", "none", ""}
+
+DEFAULT_DB_NAME = "swapi_etl"
 
 CHARACTER_FIELDS = [
     "name",
@@ -250,17 +259,65 @@ def load(rows, output_dir, filename, fieldnames):
     return path
 
 
+def load_to_mongodb(collections, db):
+    """Replace each MongoDB collection with the given rows and return {name: count}.
+
+    collections -- {collection name: list of row dicts}
+    db          -- a pymongo Database (or any object whose db[name] has
+                   delete_many and insert_many)
+    Existing documents are deleted first, so rerunning the pipeline does not
+    create duplicates. Rows are copied so pymongo's added _id does not leak
+    into the caller's data.
+    """
+    written = {}
+    for name, rows in collections.items():
+        collection = db[name]
+        collection.delete_many({})
+        if rows:
+            collection.insert_many([dict(row) for row in rows])
+        written[name] = len(rows)
+    return written
+
+
+def connect_mongodb(uri, db_name):
+    """Open a MongoDB connection and return (client, database).
+
+    Fails fast (10 s) with a clear error if the server cannot be reached.
+    """
+    from pymongo import MongoClient  # imported here so CSV-only runs never need it
+
+    client = MongoClient(uri, serverSelectionTimeoutMS=10_000)
+    client.admin.command("ping")
+    return client, client[db_name]
+
+
 # --------------------------------------------------------------------------- #
 # Pipeline
 # --------------------------------------------------------------------------- #
-def run_pipeline(data_dir, output_dir):
-    """Run extract -> transform -> summarize -> load and return run metrics."""
+def run_pipeline(data_dir, output_dir, mongodb_uri=None, mongodb_db=DEFAULT_DB_NAME):
+    """Run extract -> transform -> summarize -> load and return run metrics.
+
+    The CSV files are always written. The MongoDB load runs only when
+    mongodb_uri is given; its document counts are returned as "db_written"
+    (None when skipped).
+    """
     start = time.perf_counter()
     tables = extract(data_dir)
     rows, rejected = transform(tables)
     summary = summarize(rows)
     characters_path = load(rows, output_dir, "characters.csv", CHARACTER_FIELDS)
     summary_path = load(summary, output_dir, "species_summary.csv", SUMMARY_FIELDS)
+
+    db_written = None
+    if mongodb_uri:
+        client, db = connect_mongodb(mongodb_uri, mongodb_db)
+        try:
+            db_written = load_to_mongodb(
+                {"characters": rows, "species_summary": summary}, db
+            )
+        finally:
+            client.close()
+
     return {
         "records_read": len(tables["people"]),
         "records_rejected": len(rejected),
@@ -269,6 +326,8 @@ def run_pipeline(data_dir, output_dir):
         "species_written": len(summary),
         "characters_path": str(characters_path),
         "summary_path": str(summary_path),
+        "db_name": mongodb_db,
+        "db_written": db_written,
         "elapsed_seconds": round(time.perf_counter() - start, 3),
     }
 
@@ -279,13 +338,29 @@ def main():
     parser.add_argument("--output-dir", default="output", help="folder for CSV output")
     args = parser.parse_args()
 
-    metrics = run_pipeline(args.data_dir, args.output_dir)
+    try:
+        metrics = run_pipeline(
+            args.data_dir,
+            args.output_dir,
+            mongodb_uri=os.environ.get("MONGODB_URI"),
+            mongodb_db=os.environ.get("MONGODB_DB") or DEFAULT_DB_NAME,
+        )
+    except Exception as exc:
+        if type(exc).__module__.startswith(("pymongo", "bson")):
+            # CSVs are already written at this point; only the database step failed.
+            raise SystemExit(f"MongoDB load failed: {exc}") from exc
+        raise
     print(f"Records read:       {metrics['records_read']}")
     print(f"Records rejected:   {metrics['records_rejected']}")
     for name, reason in metrics["rejections"]:
         print(f"  - {name!r}: {reason}")
     print(f"Characters written: {metrics['characters_written']} -> {metrics['characters_path']}")
     print(f"Species written:    {metrics['species_written']} -> {metrics['summary_path']}")
+    if metrics["db_written"] is None:
+        print("MongoDB load:       skipped (MONGODB_URI not set)")
+    else:
+        counts = ", ".join(f"{n} {name}" for name, n in metrics["db_written"].items())
+        print(f"MongoDB load:       {counts} -> database {metrics['db_name']!r}")
     print(f"Elapsed time:       {metrics['elapsed_seconds']}s")
 
 

@@ -12,6 +12,7 @@ Fixture people and what the pipeline should do with them:
   ""             -- blank name -> rejected
 """
 import csv
+import os
 from pathlib import Path
 
 import pytest
@@ -20,6 +21,7 @@ from etl.pipeline import (
     CHARACTER_FIELDS,
     extract,
     load,
+    load_to_mongodb,
     parse_number,
     run_pipeline,
     summarize,
@@ -145,6 +147,81 @@ def test_load_writes_expected_columns_and_values(tmp_path):
     yoda = rows_by_name(saved)["Yoda"]
     assert yoda["height_cm"] == "66.0"
     assert yoda["mass_kg"] == ""
+
+
+class FakeCollection:
+    """Stands in for a pymongo collection: records documents in a list."""
+
+    def __init__(self, docs=None):
+        self.docs = list(docs or [])
+
+    def delete_many(self, query):
+        assert query == {}
+        self.docs.clear()
+
+    def insert_many(self, docs):
+        self.docs.extend(docs)
+
+
+class FakeDatabase(dict):
+    """Stands in for a pymongo database: db[name] returns a FakeCollection."""
+
+    def __missing__(self, name):
+        self[name] = FakeCollection()
+        return self[name]
+
+
+def test_load_to_mongodb_replaces_collections_with_rows():
+    """Fixture rows -> 3 character docs and 3 species docs; old docs are replaced, not appended."""
+    rows, _ = transform(extract(FIXTURES))
+    summary = summarize(rows)
+    db = FakeDatabase(characters=FakeCollection([{"name": "stale"}]))
+
+    written = load_to_mongodb({"characters": rows, "species_summary": summary}, db)
+
+    assert written == {"characters": 3, "species_summary": 3}
+    assert [d["name"] for d in db["characters"].docs] == [
+        "Luke Skywalker",
+        "Jabba Desilijic Tiure",
+        "Yoda",
+    ]
+    assert db["characters"].docs[0]["bmi"] == 26.0
+    assert db["characters"].docs[2]["mass_kg"] is None  # stored as null, not ""
+    assert db["species_summary"].docs[0]["species"] == "Human"
+    assert "_id" not in rows[0]  # caller's rows are not modified
+
+
+def test_pipeline_skips_database_when_uri_not_set(tmp_path):
+    """No MongoDB URI -> CSVs are still written and db_written is None."""
+    metrics = run_pipeline(FIXTURES, tmp_path, mongodb_uri=None)
+
+    assert metrics["db_written"] is None
+    assert (tmp_path / "characters.csv").exists()
+
+
+@pytest.mark.skipif(
+    not os.environ.get("MONGODB_TEST_URI"),
+    reason="set MONGODB_TEST_URI to run against a real MongoDB server",
+)
+def test_pipeline_loads_into_real_mongodb(tmp_path):
+    """Optional: fixture data -> real MongoDB collections hold the expected documents."""
+    from pymongo import MongoClient
+
+    uri, db_name = os.environ["MONGODB_TEST_URI"], "swapi_etl_test"
+    metrics = run_pipeline(FIXTURES, tmp_path, mongodb_uri=uri, mongodb_db=db_name)
+    run_pipeline(FIXTURES, tmp_path, mongodb_uri=uri, mongodb_db=db_name)  # rerun: no duplicates
+
+    client = MongoClient(uri)
+    try:
+        db = client[db_name]
+        assert metrics["db_written"] == {"characters": 3, "species_summary": 3}
+        assert db["characters"].count_documents({}) == 3
+        yoda = db["characters"].find_one({"name": "Yoda"}, {"_id": 0})
+        assert yoda["height_cm"] == 66.0
+        assert yoda["mass_kg"] is None
+    finally:
+        client.drop_database(db_name)
+        client.close()
 
 
 # 5. Complete pipeline ------------------------------------------------------ #

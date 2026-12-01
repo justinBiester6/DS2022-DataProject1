@@ -7,3 +7,6 @@ __pycache__
 *.pdf
 assets
 scripts
+.env
+.env.*
+!.env.example

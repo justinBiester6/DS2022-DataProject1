@@ -20,8 +20,9 @@ linked only by URL. This pipeline:
    - **Calculates new fields:** BMI (`mass / (height/100)^2`) and height difference from the species average.
    - **Summarizes** by species: character count, average height, mass, BMI and film count, and number of pilots. Averages skip missing values.
 3. **Loads** both tables as CSV into `output/`, a folder mounted from the host, so the results remain after the container exits.
+   If `MONGODB_URI` is set, it also loads them into MongoDB as the `characters` and `species_summary` collections.
 
-Each run prints metrics: records read, rejected (with reasons), written, and elapsed time.
+Each run prints metrics: records read, rejected (with reasons), written, documents loaded to MongoDB, and elapsed time.
 
 ## Data source
 
@@ -34,8 +35,9 @@ Each run prints metrics: records read, rejected (with reasons), written, and ela
 ```
 ├── Dockerfile
 ├── .github/workflows/publish.yml  # publishes the image to ghcr.io on version tags
-├── pyproject.toml, uv.lock, .python-version   # dependencies (pytest only; pipeline uses the standard library)
-├── etl/pipeline.py            # extract(), transform(), summarize(), load(), run_pipeline()
+├── pyproject.toml, uv.lock, .python-version   # dependencies (pymongo; pytest for tests)
+├── .env.example               # MongoDB settings template (optional)
+├── etl/pipeline.py            # extract(), transform(), summarize(), load(), load_to_mongodb(), run_pipeline()
 ├── data/                      # sample input: saved SWAPI JSON
 ├── expected_output/           # expected result of running the pipeline on data/
 ├── tests/test_pipeline.py     # automated tests
@@ -47,7 +49,13 @@ Each run prints metrics: records read, rejected (with reasons), written, and ela
 ## Requirements and configuration
 
 - Docker. Nothing else needs to be installed on the host.
-- **No environment variables, API keys or `.env` file are required.**
+- **No environment variables, API keys or `.env` file are required for the CSV run.**
+- Optional MongoDB load, configured with environment variables. `.env.example` is the template:
+
+  | Variable | Meaning | Default |
+  |---|---|---|
+  | `MONGODB_URI` | MongoDB connection string, e.g. from MongoDB Atlas. If unset, the database step is skipped. | unset |
+  | `MONGODB_DB` | Database name | `swapi_etl` |
 - Optional flags: `--data-dir` (default `data`) and `--output-dir` (default `output`).
 
 ## Build
@@ -78,6 +86,7 @@ Records read:       82
 Records rejected:   0
 Characters written: 82 -> output/characters.csv
 Species written:    37 -> output/species_summary.csv
+MongoDB load:       skipped (MONGODB_URI not set)
 Elapsed time:       0.01s
 ```
 
@@ -86,6 +95,31 @@ To run on your own SWAPI JSON files instead of the built-in sample, mount them o
 ```bash
 docker run --rm -v "$(pwd)/data:/app/data:ro" -v "$(pwd)/output:/app/output" swapi-etl
 ```
+
+## Load into MongoDB (optional)
+
+1. Create a database. A free MongoDB Atlas cluster works. In Atlas, under **Network Access**, allow
+   your IP address. Under **Database Access**, create a database user.
+2. Copy the template and fill in your connection string. `.env` is ignored by git and by Docker, so
+   the password never ends up in the repository or the image.
+   ```bash
+   cp .env.example .env
+   ```
+3. Run with the env file:
+   ```bash
+   mkdir -p output
+   docker run --rm --env-file .env -v "$(pwd)/output:/app/output" swapi-etl
+   ```
+
+Expected extra line:
+
+```
+MongoDB load:       82 characters, 37 species_summary -> database 'swapi_etl'
+```
+
+Each run replaces both collections, so rerunning the pipeline does not create duplicates. Missing
+values are stored as `null`. The CSV files are always written first. If the database can't be
+reached, the run prints `MongoDB load failed: ...` and exits with status 1.
 
 ## Run without building (GitHub Container Registry)
 
@@ -117,8 +151,13 @@ The command prints `PASSED`/`FAILED` for each test and exits with a non-zero sta
 | Extraction | `test_extract_fixture_returns_expected_records_and_fields` |
 | Transformation | `test_parse_number_converts_strings_and_strips_commas`, `test_transform_joins_and_calculates_expected_values`, `test_summarize_groups_by_species_and_skips_missing_values` |
 | Invalid or missing data | `test_invalid_records_are_rejected_with_reason`, `test_unknown_values_become_blank_not_rejected`, `test_parse_number_rejects_non_numeric_and_negative_values` |
-| Loading | `test_load_writes_expected_columns_and_values` |
+| Loading | `test_load_writes_expected_columns_and_values`, `test_load_to_mongodb_replaces_collections_with_rows`, `test_pipeline_skips_database_when_uri_not_set` |
 | Complete pipeline | `test_pipeline_on_fixture_matches_expected_files`, `test_pipeline_on_sample_data_matches_expected_output` |
+
+The MongoDB tests use an in-memory stand-in for the database, so no server is needed.
+`test_pipeline_loads_into_real_mongodb` runs against a real server only when `MONGODB_TEST_URI` is set,
+for example `docker run --rm -e MONGODB_TEST_URI="mongodb+srv://..." swapi-etl pytest -v`.
+Otherwise it is reported as skipped.
 
 The fixture in `tests/fixtures/` has 5 people:
 - Luke has a blank species list and defaults to Human.
@@ -160,5 +199,5 @@ Blank cells mean the source value was unknown.
 ## Credits and license
 
 - **Data:** [SWAPI](https://swapi.dev), created by Paul Hallett. Star Wars and all related names are trademarks of Lucasfilm Ltd. This is a non-commercial educational project.
-- **Tools:** [Python](https://www.python.org), [uv](https://github.com/astral-sh/uv), [pytest](https://pytest.org), [Docker](https://www.docker.com).
+- **Tools:** [Python](https://www.python.org), [PyMongo](https://pymongo.readthedocs.io), [uv](https://github.com/astral-sh/uv), [pytest](https://pytest.org), [Docker](https://www.docker.com).
 - **Code:** released under the MIT License. See [LICENSE](LICENSE).
